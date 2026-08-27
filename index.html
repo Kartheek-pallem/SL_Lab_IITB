@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartheek Pallem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f9f8f3;
+            --surface: #ffffff;
+            --surface-hover: #f3efe6;
+            --border: #e5dfd3;
+            --text-main: #1c241e;
+            --text-muted: #59655e;
+            --accent: #056a2a;
+            --accent-light: #e8f5e9;
+            --accent-glow: rgba(21, 128, 61, 0.15);
+            --secondary-accent: #0f766e;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+        a { color: inherit; text-decoration: none; }
+
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(249, 248, 243, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav .container {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 64px;
+        }
+        .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text-main); }
+        .brand span { color: var(--accent); }
+        .nav-links { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a { color: var(--text-muted); transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        header.top-section { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+        .top-content { display: grid; grid-template-columns: 1fr 160px; gap: 36px; align-items: center; }
+        .bio-text h1 { font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; color: var(--text-main); }
+        .bio-text h1 .highlight { color: var(--accent); }
+        .bio-text .role { font-size: 1.05rem; color: var(--secondary-accent); font-weight: 600; margin-bottom: 12px; }
+        .bio-text p { color: var(--text-muted); font-size: 0.98rem; max-width: 600px; }
+
+        .image-box { position: relative; justify-self: center; }
+        .user-photo {
+            width: 150px; height: 150px;
+            border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 8px 24px var(--accent-glow);
+            transition: transform 0.3s ease;
+        }
+        .user-photo:hover { transform: scale(1.03); }
+
+        section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        .heading-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .heading { font-size: 1.4rem; font-weight: 700; color: var(--text-main); }
+
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tab {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab:hover, .tab.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .project-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(21, 128, 61, 0.12);
+        }
+        .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
+        .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(21, 128, 61, 0.2);
+            font-weight: 500;
+        }
+
+        .exp-container { display: flex; flex-direction: column; gap: 16px; }
+        .exp-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: border-color 0.2s;
+        }
+        .exp-box:hover { border-color: var(--secondary-accent); }
+        .exp-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .job-title { font-weight: 600; font-size: 1.05rem; color: var(--text-main); }
+        .duration { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--secondary-accent); font-weight: 500; }
+        .exp-box ul { padding-left: 18px; color: var(--text-muted); font-size: 0.9rem; }
+        .exp-box li { margin-bottom: 6px; }
+
+        .table-box {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .edu-table th {
+            background: var(--surface-hover);
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        .edu-table td {
+            padding: 14px 18px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        .edu-table tr:last-child td {
+            border-bottom: none;
+        }
+        .edu-table tr:hover td {
+            background: rgba(249, 248, 243, 0.6);
+        }
+        .degree-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+        .skill-box:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        footer { padding: 48px 0; text-align: center; }
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 24px;
+            max-width: 580px;
+            margin: 0 auto 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        }
+        .contact-card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--text-main); }
+        .contact-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+        .btn-container { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; }
+        .btn {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-2 {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+        .btn-2:hover { background: var(--surface-hover); border-color: var(--text-muted); }
+
+        .notification {
+            position: fixed; bottom: 24px; right: 24px;
+            background: var(--accent); color: #ffffff;
+            font-weight: 600; font-size: 0.85rem;
+            padding: 10px 18px; border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            opacity: 0; transform: translateY(10px);
+            transition: all 0.3s ease; pointer-events: none;
+        }
+        .notification.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .top-content { grid-template-columns: 1fr; text-align: center; }
+            .image-box { order: -1; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <a href="#" class="brand">Kartheek<span>.pallem</span></a>
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<header class="top-section">
+    <div class="container">
+        <div class="top-content">
+            <div class="bio-text">
+                <h1>Hi, I'm <span class="highlight">Kartheek Pallem</span></h1>
+                <div class="role">M.Tech Student @ IIT Bombay</div>
+                <p>
+                    Passionate about building robust web applications, scalable Java Spring Boot microservices, high-performance Angular UIs, AI-driven predictive analytics, and automated ETL data pipelines.
+                </p>
+            </div>
+            <div class="image-box">
+                <img src="profile.jpg" alt="Kartheek Pallem" class="user-photo">
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section id="projects">
+        <div class="heading-box">
+            <h2 class="heading">Projects &amp; Research</h2>
+            <div class="btn-group">
+                <button class="tab active" onclick="filterProjects('all', this)">All</button>
+                <button class="tab" onclick="filterProjects('fullstack', this)">Full Stack</button>
+                <button class="tab" onclick="filterProjects('ai', this)">AI / Research</button>
+                <button class="tab" onclick="filterProjects('devops', this)">Cloud / DevOps</button>
+            </div>
+        </div>
+
+        <div class="project-container" id="projectsGrid">
+            <div class="card" data-category="ai fullstack">
+                <div>
+                    <h3>AI Invoice Forecasting</h3>
+                    <p>Engineered an AI-driven forecasting model to accurately predict invoice payment timelines and cash flow trends for improved financial planning and integrated with fullstack.</p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">AI / ML</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Predictive Analytics</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">Spring Boot</span>
+                    <span class="tag">Angular</span>
+                    <span class="tag">Javascript</span>
+                    <span class="tag">Time Series</span>
+                </div>
+            </div>
+
+            <div class="card" data-category="fullstack devops">
+                <div>
+                    <h3>AWS S3 ETL Pipeline</h3>
+                    <p>Designed an automated ingestion and transformation ETL pipeline in Flodata with AWS S3 for large CSV datasets.</p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">AWS S3</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">Spring Boot</span>
+                    <span class="tag">Angular</span>
+                    <span class="tag">Javascript</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">ETL</span>
+                </div>
+            </div>
+
+            <div class="card" data-category="fullstack">
+                <div>
+                    <h3>MnA UI Modernization</h3>
+                    <p>Led a comprehensive UI redesign for the MnA platform to streamline user workflows and modern components.</p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">Angular</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Javascript</span>
+                    <span class="tag">REST APIs</span>
+                </div>
+            </div>
+
+            <div class="card" data-category="devops">
+                <div>
+                    <h3>Kubernetes Pod Monitoring</h3>
+                    <p>Deployed real-time dashboards for cluster metrics and automated routine operational tasks using custom Python scripts.</p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">Python</span>
+                    <span class="tag">Linux</span>
+                    <span class="tag">Prometheus</span>
+                    <span class="tag">Grafana</span>
+                    <span class="tag">Kubernetes</span>
+                </div>
+            </div>
+
+            <div class="card" data-category="ai">
+                <div>
+                    <h3>Emotion-Based Music Research</h3>
+                    <p>Authored 'Human Emotion Based Live Music Using Deep Learning', published in the IJERCSE research journal.</p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">Deep Learning</span>
+                    <span class="tag">TensorFlow</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Computer Vision</span>
+                    <span class="tag">Image Processing</span>
+                    <span class="tag" title="Convoluted Neural Networks">CNN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="heading-box">
+            <h2 class="heading">Experience</h2>
+        </div>
+        <div class="exp-container">
+            <div class="exp-box">
+                <div class="exp-header">
+                    <span class="job-title">Software Engineer — Forsys Software</span>
+                    <span class="duration">Aug 2023 — Jul 2026</span>
+                </div>
+                <ul>
+                    <li>Engineered Spring Boot microservice backends with comprehensive JUnit unit testing suites.</li>
+                    <li>Designed and implemented an AI-based invoice forecasting module to predict payment completion timelines and cash flow trends.</li>
+                    <li>Developed responsive, accessible web frontends in Angular.</li>
+                    <li>Built an end-to-end AWS S3 data ingestion ETL pipeline for Flodata.</li>
+                    <li>Modernized core user interfaces for the MnA web platform.</li>
+                </ul>
+            </div>
+
+            <div class="exp-box">
+                <div class="exp-header">
+                    <span class="job-title">Product Engineer Intern — Forsys Software</span>
+                    <span class="duration">Dec 2022 — Jul 2023</span>
+                </div>
+                <ul>
+                    <li>Configured Prometheus and Grafana dashboards for live Kubernetes cluster metrics.</li>
+                    <li>Automated routine operations using Python scripts.</li>
+                    <li>Developed automated regression test suites in Java with Selenium.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="heading-box">
+            <h2 class="heading">Education</h2>
+        </div>
+        <div class="table-box">
+            <table class="edu-table">
+                <thead>
+                    <tr>
+                        <th>Degree / Qualification</th>
+                        <th>Institution</th>
+                        <th>Specialization</th>
+                        <th>Duration / Year</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="degree-name">M.Tech in Computer Science</td>
+                        <td>IIT Bombay</td>
+                        <td>CS</td>
+                        <td>2026 — Present</td>
+                        <td><span class="status">Enrolled</span></td>
+                    </tr>
+                    <tr>
+                        <td class="degree-name">B.Tech in Computer Science</td>
+                        <td>Rajiv Gandhi University of Knowledge and Technologies</td>
+                        <td>CSE</td>
+                        <td>2019 — 2023</td>
+                        <td><span class="status">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td class="degree-name">Pre University Course(PUC)</td>
+                        <td>Rajiv Gandhi University of Knowledge and Technologies</td>
+                        <td title="Mathematics, Biology, Physics and Chemistry">MBiPC</td>
+                        <td>2017 — 2019</td>
+                        <td><span class="status">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="heading-box">
+            <h2 class="heading">Skills &amp; Technologies</h2>
+        </div>
+        <div class="skill-list">
+            <div class="skill-box">Java / Spring Boot</div>
+            <div class="skill-box">Javascript</div>
+            <div class="skill-box">Angular</div>
+            <div class="skill-box">Python</div>
+            <div class="skill-box">AI &amp; Financial Forecasting</div>
+            <div class="skill-box">PostgreSQL / MySQL</div>
+            <div class="skill-box">AWS S3 &amp; ETL</div>
+            <div class="skill-box">Kubernetes</div>
+            <div class="skill-box">Prometheus &amp; Grafana</div>
+            <div class="skill-box">Selenium Automation</div>
+            <div class="skill-box">TensorFlow / Keras</div>
+        </div>
+    </section>
+
+</main>
+
+<footer id="contact">
+    <div class="container">
+        <div class="contact-card">
+            <h3>Let's Connect</h3>
+            <p>Department of Computer Science &amp; Engineering<br>IIT Bombay, Powai, Mumbai, Maharashtra</p>
+            <div class="btn-container">
+                <button class="btn" onclick="copyEmail()">Copy Email Address</button>
+                <a href="https://linkedin.com/in/kartheekpallem" target="_blank" rel="noopener" class="btn btn-2">LinkedIn Profile</a>
+            </div>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-muted);">
+            &copy; Kartheek Pallem &middot; IIT Bombay
+        </div>
+    </div>
+</footer>
+
+<div class="notification" id="notification">Copied email to clipboard!</div>
+
+<script>
+    function filterProjects(category, btn) {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            const categories = card.getAttribute('data-category');
+            if (category === 'all' || categories.includes(category)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function copyEmail() {
+        const email = "kartheekpallem@gmail.com";
+        navigator.clipboard.writeText(email).then(() => {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2500);
+        });
+    }
+</script>
+
+</body>
+</html>
